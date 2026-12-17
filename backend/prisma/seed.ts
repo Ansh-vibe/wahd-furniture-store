@@ -87,7 +87,7 @@ async function main() {
   }
   await prisma.user.upsert({
     where: { email },
-    update: { role: 'ADMIN' },
+    update: { role: 'ADMIN', passwordHash: await bcrypt.hash(password, 12) },
     create: { name: 'WAHD Admin', email, passwordHash: await bcrypt.hash(password, 12), role: 'ADMIN' },
   });
   console.log(`[seed] admin provisioned for ${email}`);

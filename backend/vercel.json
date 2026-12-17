@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "DATABASE_URL=\"$POSTGRES_URL_NON_POOLING\" npx prisma migrate deploy && DATABASE_URL=\"$POSTGRES_PRISMA_URL\" npx prisma db seed && npm run build",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.ts"
+    }
+  ]
+}

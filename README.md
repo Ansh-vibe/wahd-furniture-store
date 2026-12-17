@@ -11,6 +11,14 @@ PostgreSQL — no mock/demo data in the UI.
 > Express + Prisma + PostgreSQL, which gives transactional stock handling
 > that a document store cannot guarantee as simply.
 
+## Live deployment
+
+- **Web:** https://wahd-furniture-web.vercel.app
+- **API health:** https://wahd-furniture-api.vercel.app/api/health
+- **GitHub:** https://github.com/Ansh-vibe/wahd-furniture-store
+- **Database:** Neon PostgreSQL (Vercel Marketplace); migrations + seed run
+  during the API project's Vercel build (`backend/vercel.json`).
+
 ## Stack
 
 - **Frontend (repo root):** Next.js App Router, React, TypeScript, Tailwind CSS

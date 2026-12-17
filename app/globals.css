@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --color-cream: #f7f2ea;
+  --color-sand: #efe6d8;
+  --color-linen: #fbf8f2;
+  --color-ink: #2b2118;
+  --color-muted: #7a6a5c;
+  --color-line: #e3d7c6;
+  --color-wood: #a9713f;
+  --color-wood-dark: #7c4f27;
+  --color-gold: #c19a3d;
+}
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--color-cream); color: var(--color-ink); }
+  :focus-visible { outline: 3px solid rgb(169 113 63 / .45); outline-offset: 3px; }
+}
+@layer components {
+  .animate-rise { animation: rise .7s cubic-bezier(.22,1,.36,1) both; }
+  .card-lift { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s; }
+  .card-lift:hover { transform: translateY(-5px); box-shadow: 0 24px 50px rgb(80 55 25 / .16); }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 bg-wood px-6 py-3 text-xs font-semibold tracking-[0.18em] text-white uppercase transition hover:bg-wood-dark disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 border border-ink/70 px-6 py-3 text-xs font-semibold tracking-[0.18em] uppercase transition hover:bg-ink hover:text-cream disabled:opacity-50; }
+  .input { @apply mt-2 w-full border border-line bg-white px-4 py-3 text-sm outline-none focus:border-wood; }
+  .label { @apply text-xs font-semibold tracking-[0.14em] uppercase; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
